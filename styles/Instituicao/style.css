@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-page {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Lado esquerdo com degradê azul predominante */
+.login-left {
+    flex: 1;
+    background: linear-gradient(135deg, #4A90E2, #A3D8FF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff; /* texto em branco para contraste */
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Lado direito com degradê azul suave */
+.login-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container sem fundo branco */
+.login-container {
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Título */
+h2 {
+    margin-bottom: 40px;
+    color: #333;
+    font-weight: 600;
+    font-size: 28px;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #357ABD;
+    box-shadow: 0 0 10px rgba(53, 122, 189, 0.25);
+    outline: none;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #357ABD;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #1F5A8C;
+    transform: scale(1.03);
+}
+
+/* Mensagem de erro */
+.error {
+    color: #FF4C4C;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .login-page {
+        flex-direction: column;
+    }
+
+    .login-left, .login-right {
+        flex: unset;
+        width: 100%;
+        height: 50%;
+    }
+
+    .login-left {
+        border-radius: 0;
+        font-size: 24px;
+        padding: 30px;
+    }
+
+    .login-container {
+        max-width: 90%;
+    }
+}

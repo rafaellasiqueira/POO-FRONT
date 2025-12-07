@@ -10,13 +10,23 @@ function formatarData(dataString) {
 function criarCardDoacao(doacao) {
     const card = document.createElement('div');
     card.className = 'doacao-card';
+
+    // Verifica se a doação pode ser excluída
+    const statusBloqueado = ['ENTREGUE', 'EM_ANDAMENTO', 'CANCELADA'];
+    const podeExcluir = !statusBloqueado.includes(doacao.status);
+
+    // Cria o botão de excluir apenas se permitido
+    const botaoExcluir = podeExcluir
+        ? `<button onclick="excluirDoacao(${doacao.id})">Excluir</button>`
+        : '';
+
     card.innerHTML = `
         <h3>${doacao.tipoDoacao || '-'}</h3>
         <p><strong>Quantidade:</strong> ${doacao.quantidade || '-'}</p>
         <p><strong>Data:</strong> ${formatarData(doacao.data)}</p>
         <p><strong>Status:</strong> ${doacao.status?.replace('_', ' ') || '-'}</p>
         <p><strong>Observações:</strong> ${doacao.observacoes || '-'}</p>
-        <button onclick="excluirDoacao(${doacao.id})">Excluir</button>
+        ${botaoExcluir}
     `;
     container.appendChild(card);
 }
@@ -39,9 +49,7 @@ function carregarDoacoes() {
                 return;
             }
 
-            // Ordena doações pelo tipo de forma segura
             doacoes.sort((a, b) => (a.tipoDoacao || '').localeCompare(b.tipoDoacao || ''));
-
             doacoes.forEach(criarCardDoacao);
         })
         .catch(error => {
@@ -50,9 +58,6 @@ function carregarDoacoes() {
         });
 }
 
-// =======================
-// FUNÇÃO DE EXCLUSÃO
-// =======================
 function excluirDoacao(idDoacao) {
     if (!confirm("Deseja realmente excluir esta doação?")) return;
 
@@ -62,7 +67,7 @@ function excluirDoacao(idDoacao) {
     .then(res => {
         if (res.status === 204) {
             alert("Doação excluída com sucesso!");
-            carregarDoacoes(); // Recarrega a lista após exclusão
+            carregarDoacoes();
         } else {
             alert("Erro ao excluir a doação.");
         }
@@ -73,5 +78,4 @@ function excluirDoacao(idDoacao) {
     });
 }
 
-// Executa ao carregar a página
 document.addEventListener('DOMContentLoaded', carregarDoacoes);

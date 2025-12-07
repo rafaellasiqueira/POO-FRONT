@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro da Instituição</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cadastro.css">
+</head>
+
+<body>
+<div class="cadastro-page">
+
+    <div class="cadastro-card">
+        <h2>Crie sua conta de instituição</h2>
+
+        <div class="input-group">
+            <label>Nome da Instituição</label>
+            <input type="text" id="nome" placeholder="Digite o nome da instituição">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Digite seu email">
+        </div>
+
+        <div class="input-group">
+            <label>Senha</label>
+            <input type="password" id="senha" placeholder="Crie uma senha">
+        </div>
+
+        <div class="input-group">
+            <label>Telefone</label>
+            <input type="text" id="telefone" placeholder="(XX) XXXXX-XXXX">
+        </div>
+
+        <div class="input-group">
+            <label>CNPJ</label>
+            <input type="text" id="cnpj" placeholder="Digite o CNPJ da instituição">
+        </div>
+
+        <h3>Endereço</h3>
+
+        <div class="input-group">
+            <label>CEP</label>
+            <input type="text" id="cep" placeholder="Digite seu CEP">
+        </div>
+
+        <div class="input-group">
+            <label>Bairro</label>
+            <input type="text" id="bairro" placeholder="Seu bairro">
+        </div>
+
+        <div class="input-group">
+            <label>Rua</label>
+            <input type="text" id="rua" placeholder="Nome da rua">
+        </div>
+
+        <div class="input-group">
+            <label>Número</label>
+            <input type="text" id="numero" placeholder="Digite seu número">
+        </div>
+
+        <div class="input-group">
+            <label>Complemento</label>
+            <input type="text" id="complemento" placeholder="Apartamento, bloco, referência...">
+        </div>
+
+        <div class="input-group">
+            <label>Cidade</label>
+            <input type="text" id="cidade" placeholder="Sua cidade">
+        </div>
+
+        <div class="input-group">
+            <label>Estado</label>
+            <input type="text" id="estado" placeholder="UF (SP, RJ, MG...)">
+        </div>
+
+        <button id="btn-cadastrar">Cadastrar</button>
+
+        <p class="login-text">
+            Já possui uma conta?
+            <a href="../Login/index.html">Faça login</a>
+        </p>
+
+        <div class="error" id="error-msg"></div>
+        <div class="success" id="success-msg"></div>
+    </div>
+
+</div>
+
+<script src="cadastro.js"></script>
+</body>
+</html>

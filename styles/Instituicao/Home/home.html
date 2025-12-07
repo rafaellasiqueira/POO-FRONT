@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Instituição</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- MENU SUPERIOR -->
+<header class="menu">
+    <h2>Instituição</h2>
+    <nav>
+        <ul>
+            <li><a href="#" class="active">Início</a></li>
+            <li><a href="../Historico/historico.html">Doações Recebidas</a></li>
+            <li><a href="../Configuracoes/configuracoes.html">Configurações</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- CONTAINER PRINCIPAL -->
+<div class="container">
+
+    <!-- HEADER PEDIDOS -->
+    <div class="header-pedidos">
+        <h2>Meus Pedidos</h2>
+        <button id="btnCriarPedido">Criar Pedido</button>
+    </div>
+
+    <!-- LISTA DE PEDIDOS -->
+    <div id="lista-pedidos" class="lista-pedidos">
+        <!-- Pedidos serão inseridos aqui via JS -->
+    </div>
+</div>
+
+<!-- MODAL DE CRIAÇÃO DE PEDIDO -->
+<div id="modalPedido" class="modal">
+    <div class="modal-content">
+        <h2>Criar Pedido</h2>
+
+        <!-- Dropdown de Tipo do Item -->
+        <label>Tipo do Item</label>
+        <select id="tipoItem">
+            <option value="">Selecione o tipo</option>
+            <option value="Alimentos">Alimentos</option>
+            <option value="Higiene">Higiene</option>
+            <option value="Roupas">Roupas</option>
+        </select>
+
+        <label>Quantidade</label>
+        <input type="number" id="quantidade" placeholder="Ex: 10">
+
+        <label>Descrição</label>
+        <textarea id="descricao" placeholder="Descrição do pedido" rows="3"></textarea>
+
+
+        <button class="btn" id="btnSalvarPedido">Salvar Pedido</button>
+        <button class="btn closeBtn" id="fecharModal">Fechar</button>
+
+        <p id="msg"></p>
+    </div>
+</div>
+
+
+<script src="home.js"></script>
+</body>
+</html>

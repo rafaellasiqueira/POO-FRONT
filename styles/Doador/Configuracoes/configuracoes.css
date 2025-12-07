@@ -89,13 +89,13 @@ body {
 }
 
 #sair-btn {
-    background: #FFC107;
+    background: #ff4d4d; /* vermelho */
+    margin-top: 10px;
     color: #fff;
 }
 
 #sair-btn:hover {
-    background: #E0A800;
-    transform: scale(1.03);
+    background: #cc0000; /* vermelho mais escuro ao passar o mouse */
 }
 
 

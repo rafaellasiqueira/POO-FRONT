@@ -87,8 +87,12 @@ btnCadastrar.addEventListener("click", () => {
             return response.json();
         })
         .then(() => {
-            successMsg.textContent = "Cadastro realizado com sucesso!";
-            errorMsg.textContent = "";
+                    successMsg.textContent = "Cadastro realizado com sucesso!";
+                    errorMsg.textContent = "";
+                    // Redireciona para login após 2 segundos
+                    setTimeout(() => {
+                        window.location.href = "../Login/index.html";
+                    }, 2000);
         })
         .catch(error => {
             errorMsg.textContent = "Falha ao cadastrar!";

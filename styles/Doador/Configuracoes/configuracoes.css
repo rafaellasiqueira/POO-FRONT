@@ -1,0 +1,147 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+/* MENU SUPERIOR */
+.menu {
+    background: linear-gradient(135deg, #D7B2FF, #A3D8FF);
+    color: #3B3029;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.menu ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.menu a {
+    color: #3B3029;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(5px);
+    color: #1D1D1D;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* CONTEÚDO CONFIGURAÇÕES */
+.config-container {
+    max-width: 450px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+.config-container h3 {
+    margin-bottom: 25px;
+    font-size: 22px;
+    color: #333;
+}
+
+/* BOTÕES */
+.buttons-container button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#atualizar-btn {
+    background: #4A90E2;
+    color: #fff;
+}
+
+#atualizar-btn:hover {
+    background: #357ABD;
+    transform: scale(1.03);
+}
+
+#sair-btn {
+    background: #FFC107;
+    color: #fff;
+}
+
+#sair-btn:hover {
+    background: #E0A800;
+    transform: scale(1.03);
+}
+
+
+.confirm-btn {
+    background: #E74C3C;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    transition: 0.2s;
+}
+
+.confirm-btn:hover {
+    background: #C0392B;
+}
+
+.cancel-btn {
+    background: #bdc3c7;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    transition: 0.2s;
+}
+
+.cancel-btn:hover {
+    background: #95a5a6;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .config-container {
+        padding: 25px 20px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+}
+
+/* Animação do modal */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}

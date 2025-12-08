@@ -11,7 +11,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh; /* ocupa toda a altura da tela */
+    min-height: 100vh;
 }
 
 .config-container {
@@ -36,7 +36,7 @@ h3 {
 
 .input-group {
     margin-bottom: 15px;
-    text-align: left; /* mantém labels alinhados à esquerda */
+    text-align: left;
 }
 
 .input-group label {
@@ -50,6 +50,13 @@ h3 {
     padding: 10px;
     border: 1px solid #d1d1d1;
     border-radius: 6px;
+}
+
+/* Nome e CPF com fundo azul claro e readonly */
+#nome,
+#cpf {
+    background-color: #dcefff;
+    cursor: not-allowed;
 }
 
 button {
@@ -69,7 +76,6 @@ button:hover {
     background: #004bcc;
 }
 
-/* Botão Voltar com cor diferente */
 #btn-voltar {
     background: #70AAFF;
     margin-top: 10px;
@@ -78,7 +84,6 @@ button:hover {
 #btn-voltar:hover {
     background: #277EFF;
 }
-
 
 .error {
     color: red;
@@ -91,4 +96,3 @@ button:hover {
     margin-top: 10px;
     text-align: center;
 }
-

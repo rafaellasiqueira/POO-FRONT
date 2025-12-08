@@ -1,4 +1,6 @@
-// Elementos do DOM
+// ------------------------
+// ELEMENTOS DO DOM
+// ------------------------
 const modal = document.getElementById('modalPedido');
 const btnCriarPedido = document.getElementById('btnCriarPedido');
 const fecharModal = document.getElementById('fecharModal');
@@ -19,12 +21,21 @@ fecharModal.addEventListener('click', fecharModalFunc);
 // FUNÇÕES AUXILIARES
 // ------------------------
 function abrirModal() {
-    fetch(`http://localhost:8080/instituicao/${instituicaoId}/endereco`)
+    // Buscar dados da instituição
+    fetch(`http://localhost:8080/instituicao/${instituicaoId}`)
         .then(res => res.json())
-        .then(endereco => {
-            enderecoInput.value = `${endereco?.rua || ''}, ${endereco?.numero || ''}${endereco?.complemento ? ' - ' + endereco.complemento : ''}, ${endereco?.bairro || ''}, ${endereco?.cidade || ''} - ${endereco?.estado || ''}, CEP: ${endereco?.cep || ''}`;
+        .then(inst => {
+            document.getElementById('emailInstituicao').value = inst.email || '';
+            document.getElementById('telefoneInstituicao').value = inst.telefone || '';
+
+            const end = inst.endereco || {};
+            enderecoInput.value = `${end.rua || ''}, ${end.numero || ''}${end.complemento ? ' - ' + end.complemento : ''}, ${end.bairro || ''}, ${end.cidade || ''} - ${end.estado || ''}, CEP: ${end.cep || ''}`;
         })
-        .catch(() => enderecoInput.value = '');
+        .catch(() => {
+            document.getElementById('emailInstituicao').value = '';
+            document.getElementById('telefoneInstituicao').value = '';
+            enderecoInput.value = '';
+        });
 
     modal.style.display = 'flex';
     msg.textContent = '';
@@ -32,6 +43,8 @@ function abrirModal() {
     // Reset botão para criar
     btnSalvarPedido.textContent = 'Salvar Pedido';
     btnSalvarPedido.onclick = criarPedido;
+
+    limparFormulario(false); // limpar apenas campos do pedido
 }
 
 function fecharModalFunc() {
@@ -39,12 +52,17 @@ function fecharModalFunc() {
     limparFormulario();
 }
 
-function limparFormulario() {
+function limparFormulario(full = true) {
     document.getElementById('tipoItem').value = '';
     document.getElementById('quantidade').value = '';
     document.getElementById('descricao').value = '';
-    enderecoInput.value = '';
     msg.textContent = '';
+
+    if(full) {
+        enderecoInput.value = '';
+        document.getElementById('emailInstituicao').value = '';
+        document.getElementById('telefoneInstituicao').value = '';
+    }
 }
 
 // ------------------------
@@ -76,7 +94,7 @@ function criarPedido() {
     .then(res => res.json())
     .then(novoPedido => {
         fecharModalFunc();
-        atualizarOuCriarCard(novoPedido); // Atualiza DOM
+        atualizarOuCriarCard(novoPedido);
     })
     .catch(() => {
         msg.textContent = 'Erro ao criar pedido.';
@@ -95,6 +113,7 @@ function listarPedidos() {
     })
     .then(res => res.json())
     .then(pedidos => {
+        listaPedidos.innerHTML = '';
         if (!pedidos || pedidos.length === 0) {
             listaPedidos.innerHTML = `<p class="sem-pedidos">Nenhum pedido encontrado. Crie um novo pedido para começar.</p>`;
             return;
@@ -114,7 +133,6 @@ function atualizarOuCriarCard(p) {
     const inst = p.instituicao;
     const end = inst?.endereco;
 
-    // Tenta achar card existente
     let card = document.getElementById(`pedido-${p.id}`);
     if (!card) {
         card = document.createElement('div');
@@ -127,6 +145,8 @@ function atualizarOuCriarCard(p) {
         <p><strong>Tipo:</strong> ${p.tipoItem}</p>
         <p><strong>Quantidade:</strong> ${p.quantidade}</p>
         <p><strong>Descrição:</strong> ${p.descricao}</p>
+        <p><strong>Email:</strong> ${inst?.email || ''}</p>
+        <p><strong>Telefone:</strong> ${inst?.telefone || ''}</p>
         <p><strong>Endereço:</strong> ${end?.rua || ''}, ${end?.numero || ''}${end?.complemento ? ' - ' + end.complemento : ''}, ${end?.bairro || ''}, ${end?.cidade || ''} - ${end?.estado || ''}, CEP: ${end?.cep || ''}</p>
         <div class="card-buttons">
             <button class="btn-editar" data-id="${p.id}">Editar</button>
@@ -134,7 +154,6 @@ function atualizarOuCriarCard(p) {
         </div>
     `;
 
-    // Eventos
     card.querySelector('.btn-excluir').onclick = () => excluirPedido(p.id);
     card.querySelector('.btn-editar').onclick = () => abrirModalParaEditar(p.id);
 }
@@ -165,6 +184,13 @@ function abrirModalParaEditar(id) {
             document.getElementById('quantidade').value = pedido.quantidade;
             document.getElementById('descricao').value = pedido.descricao;
 
+            // Preencher email e telefone
+            document.getElementById('emailInstituicao').value = pedido.instituicao?.email || '';
+            document.getElementById('telefoneInstituicao').value = pedido.instituicao?.telefone || '';
+
+            const end = pedido.instituicao?.endereco || {};
+            enderecoInput.value = `${end.rua || ''}, ${end.numero || ''}${end.complemento ? ' - ' + end.complemento : ''}, ${end.bairro || ''}, ${end.cidade || ''} - ${end.estado || ''}, CEP: ${end.cep || ''}`;
+
             btnSalvarPedido.textContent = 'Atualizar Pedido';
             btnSalvarPedido.onclick = () => atualizarPedido(id);
         })
@@ -193,7 +219,7 @@ function atualizarPedido(id) {
     .then(pedido => {
         fecharModalFunc();
         btnSalvarPedido.textContent = 'Salvar Pedido';
-        atualizarOuCriarCard(pedido); // Atualiza card existente
+        atualizarOuCriarCard(pedido);
     })
     .catch(() => {
         msg.textContent = 'Erro ao atualizar pedido.';

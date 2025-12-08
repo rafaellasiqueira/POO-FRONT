@@ -8,7 +8,6 @@ function formatarData(dataString) {
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
-// Cria o card de cada doação
 function criarCardDoacao(doacao) {
     const card = document.createElement('div');
     card.className = 'doacao-card';
@@ -22,15 +21,21 @@ function criarCardDoacao(doacao) {
     });
     statusDropdown += `</select>`;
 
-    // Card com informações da doação
+    // Pega informações do doador
+    const nomeDoador = doacao.doador?.nome || '-';
+    const emailDoador = doacao.doador?.email || '-';
+    const telefoneDoador = doacao.doador?.telefone || '-';
+
+    // Card com informações da doação (pedido removido)
     card.innerHTML = `
         <h3>${doacao.tipoDoacao || '-'}</h3>
         <p><strong>Quantidade:</strong> ${doacao.quantidade || '-'}</p>
-        <p><strong>Data:</strong> ${formatarData(doacao.data)}</p>
+        <p><strong>Data de entrega:</strong> ${formatarData(doacao.data)}</p>
         <p><strong>Status:</strong> ${statusDropdown}</p>
         <p><strong>Observações:</strong> ${doacao.observacoes || '-'}</p>
-        <p><strong>Doador:</strong> ${doacao.doador?.nome || '-'}</p>
-        <p><strong>Pedido:</strong> ${doacao.pedido?.tipoItem || '-'}</p>
+        <p><strong>Doador:</strong> ${nomeDoador}</p>
+        <p><strong>Email do doador:</strong> ${emailDoador}</p>
+        <p><strong>Telefone do doador:</strong> ${telefoneDoador}</p>
     `;
 
     container.appendChild(card);

@@ -20,16 +20,23 @@ function criarCardDoacao(doacao) {
         ? `<button onclick="excluirDoacao(${doacao.id})">Excluir</button>`
         : '';
 
+    // Pega email e telefone da instituição (se existir)
+    const email = doacao.pedido?.instituicao?.email || '-';
+    const telefone = doacao.pedido?.instituicao?.telefone || '-';
+
     card.innerHTML = `
         <h3>${doacao.tipoDoacao || '-'}</h3>
         <p><strong>Quantidade:</strong> ${doacao.quantidade || '-'}</p>
-        <p><strong>Data:</strong> ${formatarData(doacao.data)}</p>
+        <p><strong>Data da entrega:</strong> ${formatarData(doacao.data)}</p>
         <p><strong>Status:</strong> ${doacao.status?.replace('_', ' ') || '-'}</p>
         <p><strong>Observações:</strong> ${doacao.observacoes || '-'}</p>
+        <p><strong>Email da instituição:</strong> ${email}</p>
+        <p><strong>Telefone da instituição:</strong> ${telefone}</p>
         ${botaoExcluir}
     `;
     container.appendChild(card);
 }
+
 
 function carregarDoacoes() {
     if (!idDoador) {

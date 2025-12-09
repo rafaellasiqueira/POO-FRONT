@@ -61,4 +61,4 @@ Este repositório contém o front-end do Sistema de Gerenciamento de Doações, 
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/seu-repositorio-frontend.git](https://github.com/rafaellasiqueira/POO-FRONT)
+git clone https://github.com/rafaellasiqueira/POO-FRONT

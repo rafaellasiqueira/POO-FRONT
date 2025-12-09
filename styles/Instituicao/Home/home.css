@@ -1,4 +1,3 @@
-/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +10,6 @@ body {
     min-height: 100vh;
 }
 
-/* MENU SUPERIOR */
 .menu {
     background: linear-gradient(135deg, #4A90E2, #A3D8FF);
     color: #3B3029;
@@ -47,7 +45,6 @@ body {
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-/* CONTAINER */
 .container {
     width: 90%;
     max-width: 950px;
@@ -64,7 +61,6 @@ body {
     color: #333;
 }
 
-/* HEADER PEDIDOS - BOTÃO À DIREITA */
 .header-pedidos {
     display: flex;
     justify-content: space-between;
@@ -92,7 +88,6 @@ body {
     transform: scale(1.05);
 }
 
-/* BOTÕES GERAIS */
 .btn {
     display: block;
     width: 100%;
@@ -113,7 +108,6 @@ body {
     transform: scale(1.03);
 }
 
-/* LISTA DE PEDIDOS */
 .lista-pedidos {
     display: flex;
     flex-direction: column;
@@ -134,7 +128,6 @@ body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.18);
 }
 
-/* BOTÕES DENTRO DO CARD */
 .card-buttons {
     margin-top: 12px;
     display: flex;
@@ -151,7 +144,6 @@ body {
     transition: all 0.3s ease;
 }
 
-/* BOTÃO EDITAR */
 .btn-editar {
     background: #4CAF50;
     color: #fff;
@@ -162,7 +154,6 @@ body {
     transform: translateY(-2px) scale(1.02);
 }
 
-/* BOTÃO EXCLUIR */
 .btn-excluir {
     background: #E74C3C;
     color: #fff;
@@ -180,7 +171,6 @@ body {
     padding: 40px 0;
 }
 
-/* MODAL */
 .modal {
     display: none;
     position: fixed;
@@ -227,7 +217,6 @@ textarea {
     resize: vertical;
 }
 
-/* BOTÃO FECHAR MODAL */
 .closeBtn {
     background: #E74C3C;
     margin-top: 15px;
@@ -237,7 +226,6 @@ textarea {
     background: #C0392B;
 }
 
-/* MENSAGEM DE STATUS */
 #msg {
     margin-top: 12px;
     font-size: 16px;
@@ -245,13 +233,11 @@ textarea {
     color: #E74C3C;
 }
 
-/* ANIMAÇÃO DO MODAL */
 @keyframes fadeIn {
     from {opacity: 0; transform: translateY(-20px);}
     to {opacity: 1; transform: translateY(0);}
 }
 
-/* RESPONSIVO */
 @media (max-width: 768px) {
     .container {
         padding: 20px 15px;
@@ -261,3 +247,11 @@ textarea {
         padding: 25px 20px;
     }
 }
+
+.sub-info {
+    margin-top: 2px !important;
+    font-size: 16px;
+    color: #666;
+    font-weight: 400;
+}
+

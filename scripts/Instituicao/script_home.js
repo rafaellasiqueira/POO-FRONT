@@ -1,6 +1,3 @@
-// ------------------------
-// ELEMENTOS DO DOM
-// ------------------------
 const modal = document.getElementById('modalPedido');
 const btnCriarPedido = document.getElementById('btnCriarPedido');
 const fecharModal = document.getElementById('fecharModal');
@@ -11,15 +8,13 @@ const enderecoInput = document.getElementById('enderecoInstituicao');
 
 const instituicaoId = localStorage.getItem("idInstituicao");
 
-// ------------------------
 // EVENTOS
-// ------------------------
 btnCriarPedido.addEventListener('click', abrirModal);
 fecharModal.addEventListener('click', fecharModalFunc);
 
-// ------------------------
+
 // FUNÇÕES AUXILIARES
-// ------------------------
+
 function abrirModal() {
     // Buscar dados da instituição
     fetch(`http://localhost:8080/instituicao/${instituicaoId}`)
@@ -65,9 +60,7 @@ function limparFormulario(full = true) {
     }
 }
 
-// ------------------------
 // CRIAR PEDIDO
-// ------------------------
 function criarPedido() {
     const tipoItem = document.getElementById('tipoItem').value;
     const quantidade = document.getElementById('quantidade').value.trim();
@@ -102,9 +95,7 @@ function criarPedido() {
     });
 }
 
-// ------------------------
 // LISTAR PEDIDOS
-// ------------------------
 function listarPedidos() {
     fetch('http://localhost:8080/pedido/listInstituicao', {
         method: 'POST',
@@ -126,9 +117,7 @@ function listarPedidos() {
     });
 }
 
-// ------------------------
 // FUNÇÃO AUXILIAR PARA CRIAR/ATUALIZAR CARD
-// ------------------------
 function atualizarOuCriarCard(p) {
     const inst = p.instituicao;
     const end = inst?.endereco;
@@ -158,9 +147,7 @@ function atualizarOuCriarCard(p) {
     card.querySelector('.btn-editar').onclick = () => abrirModalParaEditar(p.id);
 }
 
-// ------------------------
 // EXCLUIR PEDIDO
-// ------------------------
 function excluirPedido(id) {
     if(confirm('Deseja realmente excluir este pedido?')) {
         fetch(`http://localhost:8080/pedido/delete/${id}`, { method: 'DELETE' })
@@ -172,9 +159,7 @@ function excluirPedido(id) {
     }
 }
 
-// ------------------------
 // EDITAR PEDIDO
-// ------------------------
 function abrirModalParaEditar(id) {
     fetch(`http://localhost:8080/pedido/list/${id}`)
         .then(res => res.json())
@@ -202,20 +187,29 @@ function atualizarPedido(id) {
     const quantidade = parseInt(document.getElementById('quantidade').value.trim());
     const descricao = document.getElementById('descricao').value.trim();
 
-    if(!tipoItem || !quantidade || !descricao) {
+    if(!tipoItem || isNaN(quantidade) || !descricao) {
         msg.textContent = 'Preencha todos os campos!';
         msg.style.color = 'red';
         return;
     }
 
-    const pedidoAtualizado = { id, tipoItem, quantidade, descricao, instituicao: { id: instituicaoId } };
+    const pedidoAtualizado = {
+        id,
+        tipoItem,
+        quantidade,
+        descricao,
+        instituicao: { id: instituicaoId }
+    };
 
     fetch(`http://localhost:8080/pedido/update/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(pedidoAtualizado)
     })
-    .then(res => res.json())
+    .then(res => {
+        if (!res.ok) throw new Error("Erro na atualização");
+        return res.json();
+    })
     .then(pedido => {
         fecharModalFunc();
         btnSalvarPedido.textContent = 'Salvar Pedido';
@@ -225,9 +219,9 @@ function atualizarPedido(id) {
         msg.textContent = 'Erro ao atualizar pedido.';
         msg.style.color = 'red';
     });
+
 }
 
-// ------------------------
+
 // INICIALIZAÇÃO
-// ------------------------
 listarPedidos();

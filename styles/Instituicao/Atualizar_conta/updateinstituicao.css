@@ -7,26 +7,24 @@
 
 body {
     background: #f3f4f7;
-}
-
-.cadastro-page {
     display: flex;
     justify-content: center;
-    margin-top: 40px;
+    align-items: center;
+    min-height: 100vh;
 }
 
-.cadastro-card {
-    width: 520px; /* antes era 420px */
+.config-container {
+    width: 520px;
     background: #ffffff;
-    padding: 35px; /* um pouco mais de respiro */
+    padding: 35px;
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
 }
 
 h2 {
     font-weight: 600;
     margin-bottom: 20px;
-    text-align: center;
 }
 
 h3 {
@@ -37,6 +35,7 @@ h3 {
 
 .input-group {
     margin-bottom: 15px;
+    text-align: left;
 }
 
 .input-group label {
@@ -50,6 +49,11 @@ h3 {
     padding: 10px;
     border: 1px solid #d1d1d1;
     border-radius: 6px;
+}
+
+#nome,
+#cnpj {
+    background-color: #dcefff;
 }
 
 button {
@@ -69,20 +73,13 @@ button:hover {
     background: #004bcc;
 }
 
-.login-text {
-    margin-top: 15px;
-    text-align: center;
-    font-size: 14px;
+#btn-voltar {
+    background: #70AAFF;
+    margin-top: 10px;
 }
 
-.login-text a {
-    color: #0066ff;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.login-text a:hover {
-    text-decoration: underline;
+#btn-voltar:hover {
+    background: #277EFF;
 }
 
 .error {

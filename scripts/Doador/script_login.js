@@ -1,11 +1,9 @@
-// Seleciona os elementos
 const loginBtn = document.getElementById('btn-login');
 const cadastroBtn = document.getElementById('btn-cadastro');
 const emailInput = document.getElementById('email');
 const senhaInput = document.getElementById('senha');
 const errorMsg = document.getElementById('error-msg');
 
-// EVENTO DO BOTÃO LOGIN
 loginBtn.addEventListener('click', () => {
     const email = emailInput.value.trim();
     const senha = senhaInput.value.trim();
@@ -27,11 +25,9 @@ loginBtn.addEventListener('click', () => {
     })
     .then(data => {
 
-        // SALVA O ID DO DOADOR PARA USAR NA HOME
         localStorage.setItem("idDoador", data.id);
 
-        // REDIRECIONA PARA A HOME
-        window.location.href = "../Home/home.html";
+        window.location.href = "../../Doador/Home/home.html";
     })
     .catch(error => {
         console.error('Erro no login:', error);
@@ -39,7 +35,6 @@ loginBtn.addEventListener('click', () => {
     });
 });
 
-// EVENTO DO BOTÃO CADASTRAR
 cadastroBtn.addEventListener('click', () => {
-    window.location.href = "../Cadastro/cadastro.html";
+    window.location.href = "../../Doador/Cadastro/adddoador.html";
 });

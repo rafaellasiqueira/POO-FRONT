@@ -15,7 +15,6 @@ body, html {
     width: 100%;
 }
 
-/* Lado esquerdo com degradê roxo para azul claro */
 .login-left {
     flex: 1;
     background: linear-gradient(135deg, #D7B2FF, #A3D8FF);
@@ -23,13 +22,12 @@ body, html {
     justify-content: center;
     align-items: center;
     color: #333;
-    font-size: 28px; /* maior destaque */
+    font-size: 28px;
     font-weight: 600;
     text-align: center;
-    padding: 40px; /* mais espaçamento */
+    padding: 40px;
 }
 
-/* Lado direito com degradê mais claro */
 .login-right {
     flex: 1;
     display: flex;
@@ -37,30 +35,27 @@ body, html {
     align-items: center;
 }
 
-/* Container sem fundo branco */
 .login-container {
     width: 80%;
-    max-width: 400px; /* maior largura */
+    max-width: 400px;
     text-align: center;
 }
 
-/* Título */
 h2 {
-    margin-bottom: 40px; /* mais espaçamento abaixo do título */
+    margin-bottom: 40px;
     color: #333;
     font-weight: 600;
     font-size: 28px;
 }
 
-/* Inputs */
 .input-group {
-    margin-bottom: 25px; /* mais espaçamento entre campos */
+    margin-bottom: 25px;
     text-align: left;
 }
 
 label {
     display: block;
-    margin-bottom: 8px; /* aumento da distância do input */
+    margin-bottom: 8px;
     font-weight: 500;
     color: #555;
     font-size: 14px;
@@ -68,7 +63,7 @@ label {
 
 input {
     width: 100%;
-    padding: 14px; /* mais altura no input */
+    padding: 14px;
     border-radius: 8px;
     border: 1px solid #ccc;
     font-size: 15px;
@@ -81,10 +76,9 @@ input:focus {
     outline: none;
 }
 
-/* Botão */
 button {
     width: 100%;
-    padding: 14px; /* botão mais alto */
+    padding: 14px;
     margin-top: 15px;
     background-color: #4A90E2;
     color: white;
@@ -101,7 +95,6 @@ button:hover {
     transform: scale(1.03);
 }
 
-/* Mensagem de erro */
 .error {
     color: #FF4C4C;
     text-align: center;
@@ -126,7 +119,6 @@ button:hover {
         text-decoration: underline;
     }
 
-/* Responsivo */
 @media (max-width: 768px) {
     .login-page {
         flex-direction: column;

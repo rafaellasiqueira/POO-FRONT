@@ -1,29 +1,26 @@
-const idDoador = localStorage.getItem("idDoador");
+const idInstituicao = localStorage.getItem("idInstituicao");
 
 const btnAtualizar = document.getElementById("btn-atualizar");
 const errorMsg = document.getElementById("error-msg");
 const successMsg = document.getElementById("success-msg");
 
-// =========================
-// CARREGAR DADOS DO DOADOR
-// =========================
-async function carregarDadosDoador() {
-    if (!idDoador) {
-        errorMsg.textContent = "ID do doador não encontrado!";
+// FUNÇÃO PARA CARREGAR DADOS DA INSTITUIÇÃO
+async function carregarDadosInstituicao() {
+    if (!idInstituicao) {
+        errorMsg.textContent = "ID da instituição não encontrado!";
         return;
     }
 
     try {
-        const res = await fetch(`http://localhost:8080/doador/${idDoador}`);
-        if (!res.ok) throw new Error("Erro ao buscar doador");
+        const res = await fetch(`http://localhost:8080/instituicao/${idInstituicao}`);
+        if (!res.ok) throw new Error("Erro ao buscar instituição");
 
         const data = await res.json();
-        console.log("Dados do doador:", data);
+        console.log("Dados recebidos:", data);
 
-        // Nome e CPF readonly
+        // Preenche os campos com os dados recebidos
         document.getElementById("nome").value = data.nome || "";
-        document.getElementById("cpf").value = data.cpf || "";
-
+        document.getElementById("cnpj").value = data.cnpj || ""; // somente leitura
         document.getElementById("email").value = data.email || "";
         document.getElementById("senha").value = data.senha || "";
         document.getElementById("telefone").value = data.telefone || "";
@@ -40,14 +37,12 @@ async function carregarDadosDoador() {
 
         errorMsg.textContent = "";
     } catch (err) {
-        console.error("Erro ao carregar dados do doador:", err);
-        errorMsg.textContent = "Erro ao carregar dados do doador.";
+        console.error(err);
+        errorMsg.textContent = "Erro ao carregar dados da instituição.";
     }
 }
 
-// =========================
 // AUTO-PREENCHER CEP (ViaCEP)
-// =========================
 document.getElementById("cep").addEventListener("blur", async () => {
     let cep = document.getElementById("cep").value.replace(/\D/g, '');
     if (cep.length !== 8) {
@@ -75,12 +70,12 @@ document.getElementById("cep").addEventListener("blur", async () => {
     }
 });
 
-// =========================
-// ATUALIZAR DOADOR
-// =========================
-btnAtualizar.addEventListener("click", async () => {
-    const nome = document.getElementById("nome").value.trim();
-    const cpf = document.getElementById("cpf").value.trim();
+// ATUALIZAR INSTITUIÇÃO
+btnAtualizar.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim(); // input bloqueado
+    const cnpj = document.getElementById("cnpj").value.trim(); // input bloqueado
     const email = document.getElementById("email").value.trim();
     const senha = document.getElementById("senha").value.trim();
     const telefone = document.getElementById("telefone").value.trim();
@@ -93,16 +88,16 @@ btnAtualizar.addEventListener("click", async () => {
     const cidade = document.getElementById("cidade").value.trim();
     const estado = document.getElementById("estado").value.trim();
 
-    if (!nome || !cpf || !email || !senha || !telefone || !cep || !bairro || !rua || !numero || !cidade || !estado) {
+    if (!nome || !cnpj || !email || !senha || !telefone || !cep || !bairro || !rua || !numero || !cidade || !estado) {
         errorMsg.textContent = "Preencha todos os campos!";
         successMsg.textContent = "";
         return;
     }
 
     const bodyRequest = {
-        id: idDoador,
+        id: idInstituicao,
         nome,
-        cpf,
+        cnpj,
         email,
         senha,
         telefone,
@@ -110,32 +105,28 @@ btnAtualizar.addEventListener("click", async () => {
     };
 
     try {
-        const res = await fetch(`http://localhost:8080/doador/update`, {
+        const res = await fetch(`http://localhost:8080/instituicao/update`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(bodyRequest)
         });
 
         if (!res.ok) throw new Error("Erro ao atualizar!");
-        await res.json();
 
+        await res.json();
         successMsg.textContent = "Dados atualizados com sucesso!";
         errorMsg.textContent = "";
     } catch (error) {
+        console.error(error);
         errorMsg.textContent = "Falha ao atualizar!";
         successMsg.textContent = "";
-        console.error(error);
     }
 });
 
-// =========================
 // BOTÃO VOLTAR
-// =========================
 document.getElementById('btn-voltar').addEventListener('click', () => {
     window.history.back();
 });
 
-// =========================
 // EXECUTAR AO CARREGAR PÁGINA
-// =========================
-window.addEventListener("DOMContentLoaded", carregarDadosDoador);
+window.addEventListener("DOMContentLoaded", carregarDadosInstituicao);

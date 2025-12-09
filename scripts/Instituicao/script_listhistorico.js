@@ -1,7 +1,6 @@
 const instituicaoId = localStorage.getItem("idInstituicao");
 const container = document.getElementById('doacoes-container');
 
-// Formata a data para dd/mm/yyyy
 function formatarData(dataString) {
     if (!dataString) return '-';
     const partes = dataString.split('-'); // yyyy-mm-dd
@@ -12,7 +11,6 @@ function criarCardDoacao(doacao) {
     const card = document.createElement('div');
     card.className = 'doacao-card';
 
-    // Dropdown para alterar status
     const statusOptions = ['PENDENTE', 'EM_ANDAMENTO', 'ENTREGUE', 'CANCELADA'];
     let statusDropdown = `<select class="status-select" onchange="alterarStatus(${doacao.id}, this.value)">`;
     statusOptions.forEach(status => {
@@ -21,12 +19,10 @@ function criarCardDoacao(doacao) {
     });
     statusDropdown += `</select>`;
 
-    // Pega informações do doador
     const nomeDoador = doacao.doador?.nome || '-';
     const emailDoador = doacao.doador?.email || '-';
     const telefoneDoador = doacao.doador?.telefone || '-';
 
-    // Card com informações da doação (pedido removido)
     card.innerHTML = `
         <h3>${doacao.tipoDoacao || '-'}</h3>
         <p><strong>Quantidade:</strong> ${doacao.quantidade || '-'}</p>
@@ -41,7 +37,6 @@ function criarCardDoacao(doacao) {
     container.appendChild(card);
 }
 
-// Carrega as doações da instituição
 function carregarDoacoes() {
     if (!instituicaoId) {
         container.innerHTML = '<p>Erro: instituição não está logada.</p>';
@@ -60,7 +55,6 @@ function carregarDoacoes() {
                 return;
             }
 
-            // Ordena pelo tipo de doação
             doacoes.sort((a, b) => (a.tipoDoacao || '').localeCompare(b.tipoDoacao || ''));
             doacoes.forEach(criarCardDoacao);
         })
@@ -70,7 +64,6 @@ function carregarDoacoes() {
         });
 }
 
-// Função para alterar status da doação
 function alterarStatus(idDoacao, novoStatus) {
     fetch(`http://localhost:8080/doacao/updateStatus/${idDoacao}`, {
         method: "PUT",
@@ -91,5 +84,4 @@ function alterarStatus(idDoacao, novoStatus) {
     });
 }
 
-// Executa quando a página carrega
 document.addEventListener('DOMContentLoaded', carregarDoacoes);

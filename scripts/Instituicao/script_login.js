@@ -24,10 +24,8 @@ loginBtn.addEventListener('click', () => {
         return response.json();
     })
     .then(data => {
-        // Salva o ID da instituição para usar depois
         localStorage.setItem("idInstituicao", data.id);
-        // Redireciona para a home da instituição
-        window.location.href = "../Home/home.html";
+        window.location.href = "../../Instituicao/Home/home.html";
     })
     .catch(error => {
         console.error('Erro no login:', error);
@@ -35,7 +33,6 @@ loginBtn.addEventListener('click', () => {
     });
 });
 
-// Botão de cadastro (opcional)
 cadastroBtn.addEventListener('click', () => {
-    window.location.href = "../Cadastro/cadastro.html";
+    window.location.href = "../../Instituicao/Cadastro/addinstituicao.html";
 });

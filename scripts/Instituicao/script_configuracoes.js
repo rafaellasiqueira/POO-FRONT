@@ -1,13 +1,11 @@
 const idDoador = localStorage.getItem("idDoador");
 
-// BOTÃO ATUALIZAR → leva para página de atualização
 document.getElementById('atualizar-btn').addEventListener('click', () => {
-    window.location.href = '../Atualizar_conta/atualizar.html';
+    window.location.href = '../../Instituicao/Atualizar_conta/updateinstituicao.html';
 });
 
-// BOTÃO SAIR → encerra sessão
 document.getElementById('sair-btn').addEventListener('click', () => {
     alert('Sessão encerrada!');
-    window.location.href = '../Login/index.html';
+    window.location.href = '../../Instituicao/Login/index.html';
 });
 

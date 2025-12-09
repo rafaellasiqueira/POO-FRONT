@@ -2,9 +2,7 @@ const btnCadastrar = document.getElementById("btn-cadastrar");
 const errorMsg = document.getElementById("error-msg");
 const successMsg = document.getElementById("success-msg");
 
-// =========================
 // AUTO-PREENCHER CEP (ViaCEP)
-// =========================
 document.getElementById("cep").addEventListener("blur", () => {
     let cep = document.getElementById("cep").value.replace(/\D/g, '');
 
@@ -33,16 +31,14 @@ document.getElementById("cep").addEventListener("blur", () => {
         });
 });
 
-// =========================
-// CADASTRAR DOADOR
-// =========================
+// CADASTRAR INSTITUIÇÃO
 btnCadastrar.addEventListener("click", () => {
 
     const nome = document.getElementById("nome").value.trim();
     const email = document.getElementById("email").value.trim();
     const senha = document.getElementById("senha").value.trim();
     const telefone = document.getElementById("telefone").value.trim();
-    const cpf = document.getElementById("cpf").value.trim();
+    const cnpj = document.getElementById("cnpj").value.trim();
 
     const cep = document.getElementById("cep").value.trim();
     const bairro = document.getElementById("bairro").value.trim();
@@ -52,7 +48,7 @@ btnCadastrar.addEventListener("click", () => {
     const cidade = document.getElementById("cidade").value.trim();
     const estado = document.getElementById("estado").value.trim();
 
-    if (!nome || !email || !senha || !telefone || !cpf ||
+    if (!nome || !email || !senha || !telefone || !cnpj ||
         !cep || !bairro || !rua || !numero || !cidade || !estado) {
 
         errorMsg.textContent = "Preencha todos os campos!";
@@ -65,7 +61,7 @@ btnCadastrar.addEventListener("click", () => {
         email,
         senha,
         telefone,
-        cpf,
+        cnpj,
         endereco: {
             cep,
             rua,
@@ -77,7 +73,7 @@ btnCadastrar.addEventListener("click", () => {
         }
     };
 
-    fetch("http://localhost:8080/doador/add", {
+    fetch("http://localhost:8080/instituicao/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(bodyRequest)
@@ -87,17 +83,15 @@ btnCadastrar.addEventListener("click", () => {
             return response.json();
         })
         .then(() => {
-                    successMsg.textContent = "Cadastro realizado com sucesso!";
-                    errorMsg.textContent = "";
-                    // Redireciona para login após 2 segundos
-                    setTimeout(() => {
-                        window.location.href = "../Login/index.html";
-                    }, 2000);
+            successMsg.textContent = "Cadastro realizado com sucesso!";
+            errorMsg.textContent = "";
+            setTimeout(() => {
+                window.location.href = "../../Instituicao/Login/index.html";
+            }, 2000);
         })
         .catch(error => {
-            errorMsg.textContent = "Falha ao cadastrar!";
+            errorMsg.textContent = "Falha ao cadastrar! Verifique os dados.";
             successMsg.textContent = "";
             console.error(error);
         });
 });
-

@@ -11,16 +11,13 @@ function criarCardDoacao(doacao) {
     const card = document.createElement('div');
     card.className = 'doacao-card';
 
-    // Verifica se a doação pode ser excluída
     const statusBloqueado = ['ENTREGUE', 'EM_ANDAMENTO', 'CANCELADA'];
     const podeExcluir = !statusBloqueado.includes(doacao.status);
 
-    // Cria o botão de excluir apenas se permitido
     const botaoExcluir = podeExcluir
         ? `<button onclick="excluirDoacao(${doacao.id})">Excluir</button>`
         : '';
 
-    // Pega email e telefone da instituição (se existir)
     const email = doacao.pedido?.instituicao?.email || '-';
     const telefone = doacao.pedido?.instituicao?.telefone || '-';
 

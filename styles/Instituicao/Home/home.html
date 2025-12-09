@@ -15,33 +15,26 @@
     <nav>
         <ul>
             <li><a href="#" class="active">Início</a></li>
-            <li><a href="../Historico/historico.html">Doações Recebidas</a></li>
+            <li><a href="../Historico/listhistorico.html">Doações Recebidas</a></li>
             <li><a href="../Configuracoes/configuracoes.html">Configurações</a></li>
         </ul>
     </nav>
 </header>
-
-<!-- CONTAINER PRINCIPAL -->
 <div class="container">
 
-    <!-- HEADER PEDIDOS -->
     <div class="header-pedidos">
         <h2>Meus Pedidos</h2>
         <button id="btnCriarPedido">Criar Pedido</button>
     </div>
 
-    <!-- LISTA DE PEDIDOS -->
     <div id="lista-pedidos" class="lista-pedidos">
-        <!-- Pedidos serão inseridos aqui via JS -->
     </div>
 </div>
 
-<!-- MODAL DE CRIAÇÃO DE PEDIDO -->
 <div id="modalPedido" class="modal">
     <div class="modal-content">
         <h2>Criar Pedido</h2>
 
-        <!-- Dropdown de Tipo do Item -->
         <label>Tipo do Item</label>
         <select id="tipoItem">
             <option value="">Selecione o tipo</option>
@@ -51,6 +44,7 @@
         </select>
 
         <label>Quantidade</label>
+        <label class="sub-info">Roupa/Alimento será por quilo e higiene por unidade</label>
         <input type="number" id="quantidade" placeholder="Ex: 10">
 
         <label>Descrição</label>
@@ -65,6 +59,6 @@
 </div>
 
 
-<script src="home.js"></script>
+<script src="../../../scripts/Instituicao/script_home.js"></script>
 </body>
 </html>

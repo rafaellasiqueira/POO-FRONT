@@ -16,9 +16,9 @@ body {
 }
 
 .cadastro-card {
-    width: 520px; /* antes era 420px */
+    width: 520px;
     background: #ffffff;
-    padding: 35px; /* um pouco mais de respiro */
+    padding: 35px;
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.1);
 }

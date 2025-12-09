@@ -4,9 +4,7 @@ const fecharModal = document.getElementById("fecharModal");
 const msg = document.getElementById("msg");
 let pedidoSelecionado = null;
 
-// =======================
-// 1️⃣ CARREGAR PEDIDOS
-// =======================
+// CARREGAR PEDIDOS
 function carregarPedidos() {
     fetch("http://localhost:8080/pedido/listall")
         .then(res => res.json())
@@ -39,9 +37,7 @@ function carregarPedidos() {
 
 carregarPedidos();
 
-// =======================
-// 2️⃣ ABRIR MODAL
-// =======================
+// ABRIR MODAL
 function abrirModal(idPedido) {
     pedidoSelecionado = idPedido;
 
@@ -57,7 +53,6 @@ function abrirModal(idPedido) {
 
             document.getElementById("modalEndereco").textContent = `${end?.rua || ""}, ${end?.numero || ""} - ${end?.bairro || ""}, ${end?.cidade || ""} - ${end?.estado || ""}, CEP: ${end?.cep || ""}`;
 
-            // NOVOS CAMPOS: EMAIL E TELEFONE DA INSTITUIÇÃO
             let infoEmailTelefone = document.getElementById("modalEmailTelefone");
             if (!infoEmailTelefone) {
                 infoEmailTelefone = document.createElement("p");
@@ -84,9 +79,7 @@ fecharModal.addEventListener("click", () => {
     document.getElementById("observacoesDoacao").value = "";
 });
 
-// =======================
-// 3️⃣ REGISTRAR DOAÇÃO
-// =======================
+// REGISTRAR DOAÇÃO
 document.getElementById("btnConfirmarDoacao").addEventListener("click", () => {
     const tipoDoacao = document.getElementById("tipoDoacao").value;
     const quantidade = parseInt(document.getElementById("quantidadeDoacao").value);
@@ -106,7 +99,7 @@ document.getElementById("btnConfirmarDoacao").addEventListener("click", () => {
         data,
         observacoes,
         pedido: { id: pedidoSelecionado },
-        doador: { id: parseInt(idDoador) } // converter para número se backend espera number
+        doador: { id: parseInt(idDoador) }
     };
 
     fetch("http://localhost:8080/doacao/add", {
